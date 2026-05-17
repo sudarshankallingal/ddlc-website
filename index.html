@@ -1789,10 +1789,308 @@
         .ddlc-letters {
             opacity: 0;
         }
+
+        /* --- Premium Clean Minimalist Capabilities Section Overrides --- */
+        .clean-inspection-card {
+            background-color: var(--pure-white) !important;
+            border: 1px solid var(--border-color) !important;
+            padding: 0 !important; /* Top-aligned image spans full width; content is padded separately */
+            border-radius: 24px !important;
+            overflow: hidden !important;
+            display: flex !important;
+            flex-direction: column !important;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04) !important;
+            height: 100%;
+        }
+
+        .clean-inspection-card:hover {
+            transform: translateY(-8px) !important; /* Smooth hover lift */
+            border-color: #00d084 !important; /* Elegant subtle green border */
+            box-shadow: 0 20px 40px rgba(0, 208, 132, 0.06), 0 0 20px rgba(0, 208, 132, 0.03) !important;
+        }
+
+        /* Top Image Layout with Smooth Zoom & Soft Reading Gradient */
+        .card-image-wrapper {
+            position: relative;
+            width: 100%;
+            height: 250px;
+            overflow: hidden;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .card-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .clean-inspection-card:hover .card-image {
+            transform: scale(1.05); /* Slight premium zoom */
+        }
+
+        .card-image-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, rgba(0, 0, 0, 0.05) 0%, rgba(0, 0, 0, 0.4) 100%); /* Soft dark overlay */
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        /* Card Text Content Block (restoring original typography ratios) */
+        .card-content-block {
+            padding: 2.25rem 2rem 2.5rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .card-content-block .module-card-title {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1.45rem;
+            margin-bottom: 0.85rem;
+            color: var(--black-text);
+        }
+
+        .card-content-block .module-card-body {
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            color: var(--gray-text);
+            line-height: 1.6;
+            margin-top: 0;
+        }
+
+        /* Micro-Minimalist AI Overlays (Extremely clean, Siemens/Apple inspired) */
+        .minimal-ai-indicator {
+            position: absolute;
+            border: 1px solid #00d084;
+            background: rgba(0, 208, 132, 0.03);
+            border-radius: 4px;
+            z-index: 3;
+            pointer-events: none;
+            box-shadow: 0 0 6px rgba(0, 208, 132, 0.15);
+            transition: all 0.35s ease;
+        }
+
+        .minimal-ai-label {
+            position: absolute;
+            bottom: calc(100% + 4px);
+            left: 0;
+            background: #00d084;
+            color: #ffffff;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 7.5px;
+            font-weight: 600;
+            padding: 1px 4px;
+            border-radius: 2px;
+            white-space: nowrap;
+            letter-spacing: 0.05em;
+        }
+
+        /* Measuring Metrology Line Indicator */
+        .minimal-ai-indicator-measure {
+            position: absolute;
+            height: 1px;
+            background: #00d084;
+            z-index: 3;
+            pointer-events: none;
+            box-shadow: 0 0 4px rgba(0, 208, 132, 0.2);
+        }
+
+        .minimal-ai-indicator-measure::before,
+        .minimal-ai-indicator-measure::after {
+            content: '';
+            position: absolute;
+            width: 1px;
+            height: 8px;
+            background: #00d084;
+            top: -4px;
+        }
+
+        .minimal-ai-indicator-measure::before { left: 0; }
+        .minimal-ai-indicator-measure::after { right: 0; }
+
+        .minimal-ai-label-measure {
+            position: absolute;
+            bottom: 6px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(15, 23, 42, 0.85);
+            border: 1px solid rgba(0, 208, 132, 0.3);
+            color: #00d084;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 7.5px;
+            font-weight: 600;
+            padding: 1px 5px;
+        }
+
+        /* AI Manufacturing Intelligence Visual Card Overrides */
+        .visual-card-premium {
+            background: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+            padding: 0 !important;
+            display: flex !important;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            width: 100%;
+        }
+
+        /* Soft Gradient Glow behind the image */
+        .visual-card-premium::before {
+            content: '';
+            position: absolute;
+            width: 85%;
+            height: 85%;
+            background: radial-gradient(circle, rgba(0, 208, 132, 0.15) 0%, transparent 70%);
+            z-index: 1;
+            pointer-events: none;
+            filter: blur(25px);
+        }
+
+        .premium-intelligence-wrapper {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            border-radius: 24px;
+            overflow: hidden;
+            border: 1px solid rgba(0, 208, 132, 0.15);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08), 0 0 30px rgba(0, 208, 132, 0.03);
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .premium-intelligence-wrapper:hover {
+            transform: translateY(-6px);
+            border-color: rgba(0, 208, 132, 0.45);
+            box-shadow: 0 30px 60px rgba(0, 208, 132, 0.1), 0 0 45px rgba(0, 208, 132, 0.15);
+        }
+
+        .premium-intelligence-image {
+            width: 100%;
+            height: auto;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .premium-intelligence-wrapper:hover .premium-intelligence-image {
+            transform: scale(1.04);
+        }
+
+        /* Subtle Technical Dot Grid Background */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(rgba(0, 0, 0, 0.015) 1px, transparent 1px);
+            background-size: 32px 32px; /* Ultra-subtle premium technical grid */
+            pointer-events: none;
+            z-index: -2;
+            opacity: 0.85;
+        }
+
+        /* Environmental Product Layer Wrapper */
+        .environmental-product-wrapper {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1; /* Behind all floating cards */
+            pointer-events: none;
+            overflow: visible;
+        }
+
+        /* Absolute Parallax Environmental Product */
+        .env-product {
+            position: absolute;
+            top: 100vh; /* Aligns with Platform Understanding section */
+            right: -10%; /* Partially outside the layout grid */
+            width: clamp(380px, 38vw, 620px);
+            height: auto;
+            will-change: transform;
+            transition: transform 0.15s cubic-bezier(0.1, 0.9, 0.2, 1);
+        }
+
+        .env-product img {
+            width: 100%;
+            height: auto;
+            display: block;
+            filter: drop-shadow(0 25px 50px rgba(0, 0, 0, 0.06)) contrast(0.95) brightness(1.02);
+            opacity: 0.12; /* Subtle and low-dominance as requested */
+            mix-blend-mode: multiply;
+            transform: rotateX(5deg) rotateY(-10deg) rotateZ(2deg); /* Restrained premium tilt */
+            transform-style: preserve-3d;
+            transition: transform 0.15s cubic-bezier(0.1, 0.9, 0.2, 1);
+            will-change: transform;
+        }
+
+        /* Targeted environmental section styles */
+        .section-environmental {
+            background: transparent !important;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Dedicated elevated white card style for targeted sections */
+        .environmental-card {
+            background: #ffffff !important;
+            border-radius: 24px !important;
+            padding: 4rem 3.5rem !important;
+            border: 1px solid rgba(0, 0, 0, 0.04) !important;
+            box-shadow: 0 15px 50px -15px rgba(0, 0, 0, 0.03) !important;
+            position: relative;
+            z-index: 3;
+        }
+
+        /* Prevent potential horizontal scrollbar issues */
+        body {
+            overflow-x: hidden !important;
+            background-color: #fafafa !important; /* Premium off-white paper canvas */
+        }
+
+        /* Responsive styling for environmental visual system */
+        @media (max-width: 1023px) {
+            .env-product {
+                right: -8%;
+                width: clamp(300px, 32vw, 450px);
+                opacity: 0.10;
+            }
+        }
+
+        @media (max-width: 767px) {
+            .environmental-card {
+                padding: 2.5rem 1.5rem !important;
+                border-radius: 16px !important;
+            }
+            .env-product {
+                right: 50%;
+                transform: translateX(50%) translateY(0);
+                top: 120vh;
+                width: 70%;
+                opacity: 0.08;
+            }
+            .env-product img {
+                transform: rotateX(3deg) rotateY(-6deg) rotateZ(1deg);
+            }
+        }
     </style>
 </head>
 
 <body>
+    <!-- Environmental Product Background Layer (absolute in page flow, not fixed wallpaper) -->
+    <div class="environmental-product-wrapper">
+        <div class="env-product" id="envProduct">
+            <img src="ddlc__1_.png" alt="DDLC Environmental Presence">
+        </div>
+    </div>
+
     <!-- Smooth Scroll Progress Bar -->
     <div id="scrollProgressBar"
         style="position: fixed; top: 0; left: 0; height: 3px; background-color: #22c55e; width: 0%; z-index: 9999; transition: width 0.1s ease-out;">
@@ -1897,48 +2195,63 @@
             </div>
 
             <div class="grid-3">
-                <div class="module-card rounded-24" id="surface-card-trigger" onmouseenter="showSubCards()"
-                    onmouseleave="hideSubCards()">
-                    <div class="module-icon">
-                        <svg viewBox="0 0 24 24">
-                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                        </svg>
+                <!-- Card 1: Surface Inspection -->
+                <div class="module-card clean-inspection-card rounded-24" id="surface-card-trigger" onmouseenter="showSubCards()" onmouseleave="hideSubCards()">
+                    <div class="card-image-wrapper">
+                        <img src="./surface.png" alt="Surface Inspection" class="card-image">
+                        <div class="card-image-overlay"></div>
+                        <!-- Micro-minimal AI Indicator (Siemens/Apple style) -->
+                        <div class="minimal-ai-indicator" style="top: 40%; left: 32%; width: 90px; height: 45px;">
+                            <span class="minimal-ai-label">SCRATCH DETECTED [98%]</span>
+                        </div>
                     </div>
-                    <h3 class="module-card-title">Surface Inspection</h3>
-                    <p class="module-card-body">Identifies microscopic cosmetic defects and texture anomalies in
-                        real-time
-                        using high-resolution natural vision systems integrated directly into the control loop.</p>
+                    <div class="card-content-block">
+                        <h3 class="module-card-title">Surface Inspection</h3>
+                        <p class="module-card-body">Identifies microscopic cosmetic defects and texture anomalies in
+                            real-time using high-resolution natural vision systems integrated directly into the control loop.</p>
+                    </div>
                 </div>
-                <div class="module-card rounded-24">
-                    <div class="module-icon">
-                        <svg viewBox="0 0 24 24">
-                            <path
-                                d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
-                        </svg>
+
+                <!-- Card 2: Child Part Assembly -->
+                <div class="module-card clean-inspection-card rounded-24" id="assembly-card-trigger" onmouseenter="showAssemblySubCards()" onmouseleave="hideAssemblySubCards()">
+                    <div class="card-image-wrapper">
+                        <img src="./child.png" alt="Child Part Assembly" class="card-image">
+                        <div class="card-image-overlay"></div>
+                        <!-- Micro-minimal AI Indicator (Siemens/Apple style) -->
+                        <div class="minimal-ai-indicator" style="top: 25%; left: 25%; width: 100px; height: 85px;">
+                            <span class="minimal-ai-label">PART PRESENCE [OK]</span>
+                        </div>
                     </div>
-                    <h3 class="module-card-title">Child Part Assembly</h3>
-                    <p class="module-card-body">Verifies individual sub-components during assembly to ensure zero-defect
-                        integrity before final integration. Catches errors before they become costly failures.</p>
+                    <div class="card-content-block">
+                        <h3 class="module-card-title">Child Part Assembly</h3>
+                        <p class="module-card-body">Verifies individual sub-components during assembly to ensure zero-defect
+                            integrity before final integration. Catches errors before they become costly failures.</p>
+                    </div>
                 </div>
-                <div class="module-card rounded-24">
-                    <div class="module-icon">
-                        <svg viewBox="0 0 24 24">
-                            <circle cx="12" cy="12" r="10" />
-                            <line x1="12" y1="8" x2="12" y2="16" />
-                            <line x1="8" y1="12" x2="16" y2="12" />
-                        </svg>
+
+                <!-- Card 3: Automated Metrology -->
+                <div class="module-card clean-inspection-card rounded-24" id="metrology-card-trigger" onmouseenter="showMetrologySubCards()" onmouseleave="hideMetrologySubCards()">
+                    <div class="card-image-wrapper">
+                        <img src="./measurement.png" alt="Automated Metrology" class="card-image">
+                        <div class="card-image-overlay"></div>
+                        <!-- Micro-minimal AI Indicator (Siemens/Apple style) -->
+                        <div class="minimal-ai-indicator-measure" style="top: 48%; left: 15%; width: 70%;">
+                            <span class="minimal-ai-label-measure">DIMENSION: 42.024 mm</span>
+                        </div>
                     </div>
-                    <h3 class="module-card-title">Automated Metrology</h3>
-                    <p class="module-card-body">Measures geometric tolerances with sub-millimeter precision at the edge.
-                        No manual measurement, no delays, and absolute elimination of human error.</p>
+                    <div class="card-content-block">
+                        <h3 class="module-card-title">Automated Metrology</h3>
+                        <p class="module-card-body">Measures geometric tolerances with sub-millimeter precision at the edge.
+                            No manual measurement, no delays, and absolute elimination of human error.</p>
+                    </div>
                 </div>
             </div>
 
-            <div class="sub-cards-wrapper" id="sub-cards-surface" onmouseenter="showSubCards()"
-                onmouseleave="hideSubCards()">
+            <!-- Original Sub-Cards Trigger Area -->
+            <div class="sub-cards-wrapper" id="sub-cards-surface" onmouseenter="showSubCards()" onmouseleave="hideSubCards()">
                 <div class="sub-cards-grid">
                     <div class="sub-card">
-                        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80"
+                        <img src="./bottle.png"
                             class="sub-card-img" alt="Bottle Inspection">
                         <div class="sub-card-content">
                             <h4 class="sub-card-title">Bottle Inspection</h4>
@@ -1947,7 +2260,7 @@
                         </div>
                     </div>
                     <div class="sub-card">
-                        <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=600&q=80"
+                        <img src="./label.png"
                             class="sub-card-img" alt="Label Inspection">
                         <div class="sub-card-content">
                             <h4 class="sub-card-title">Label Inspection</h4>
@@ -1955,7 +2268,7 @@
                         </div>
                     </div>
                     <div class="sub-card">
-                        <img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=600&q=80"
+                        <img src="./biscuit.png"
                             class="sub-card-img" alt="Biscuit Inspection">
                         <div class="sub-card-content">
                             <h4 class="sub-card-title">Biscuit Inspection</h4>
@@ -1965,28 +2278,82 @@
                     </div>
                 </div>
             </div>
+
+            <!-- Assembly Sub-Cards Trigger Area -->
+            <div class="sub-cards-wrapper" id="sub-cards-assembly" onmouseenter="showAssemblySubCards()" onmouseleave="hideAssemblySubCards()">
+                <div class="sub-cards-grid">
+                    <div class="sub-card">
+                        <img src="./button.png"
+                            class="sub-card-img" alt="Clothing Inspection">
+                        <div class="sub-card-content">
+                            <h4 class="sub-card-title">Clothing</h4>
+                            <p class="sub-card-desc">AI vision inspects fasteners, button alignment, and stitch patterns at high production line speed.</p>
+                        </div>
+                    </div>
+                    <div class="sub-card">
+                        <img src="./pcb.png"
+                            class="sub-card-img" alt="PCB Verification">
+                        <div class="sub-card-content">
+                            <h4 class="sub-card-title">PCBs</h4>
+                            <p class="sub-card-desc">Automatic sub-component verification and microscopic solder joint checks.</p>
+                        </div>
+                    </div>
+                    <div class="sub-card">
+                        <img src="./turbine.png"
+                            class="sub-card-img" alt="Turbine Blade Metrology">
+                        <div class="sub-card-content">
+                            <h4 class="sub-card-title">Turbine Blade</h4>
+                            <p class="sub-card-desc">High-precision structural integrity analysis for safety-critical components.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Metrology Sub-Cards Trigger Area -->
+            <div class="sub-cards-wrapper" id="sub-cards-metrology" onmouseenter="showMetrologySubCards()" onmouseleave="hideMetrologySubCards()">
+                <div class="sub-cards-grid">
+                    <div class="sub-card">
+                        <img src="./brake.png"
+                            class="sub-card-img" alt="Brake Disc Inspection">
+                        <div class="sub-card-content">
+                            <h4 class="sub-card-title">Brake Disc</h4>
+                            <p class="sub-card-desc">Measures outer/inner diameter and surface flatness of automotive brake discs instantly.</p>
+                        </div>
+                    </div>
+                    <div class="sub-card">
+                        <img src="./cap.png"
+                            class="sub-card-img" alt="Bottle Cap Metrology">
+                        <div class="sub-card-content">
+                            <h4 class="sub-card-title">Bottle Cap</h4>
+                            <p class="sub-card-desc">Verifies cap height, diameter, and thread tolerance with sub-millimeter precision.</p>
+                        </div>
+                    </div>
+                    <div class="sub-card">
+                        <img src="./needle.png"
+                            class="sub-card-img" alt="Needle Metrology">
+                        <div class="sub-card-content">
+                            <h4 class="sub-card-title">Needle</h4>
+                            <p class="sub-card-desc">Inspects needle sharpness, outer diameter, and cannula straightness inline.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
         </div>
     </section>
 
     <!-- Platform Understanding -->
-    <section id="what-is" class="section">
-        <div class="container grid-2">
+    <section id="what-is" class="section section-environmental">
+        <div class="container grid-2 environmental-card" style="align-items: center;">
             <div>
                 <span class="section-label">The Shift</span>
-                <h2 class="large-heading">A paradigm shift in control engineering<span class="heading-underline"></span>
-                </h2>
-                <p class="body-text">Unlike traditional control systems that rely strictly on fixed logic rules, DDLCs
-                    leverage the power of continuous data streams and artificial intelligence.</p>
-                <p class="body-text">Sitting invisibly atop Programmable Logic Controllers (PLCs), DDLCs act as
-                    intelligent orchestrators. They constantly analyze vast amounts of data from multiple structural
-                    sources, dynamically overriding and optimizing system behavior instantly to prevent faults.</p>
+                <h2 class="large-heading">Intelligence that adapts in real time<span class="heading-underline"></span></h2>
+                <p class="body-text">Unlike conventional automation systems that follow rigid logic, DDLC continuously observes production environments in real time using advanced AI vision and adaptive control intelligence.</p>
+                <p class="body-text">By analyzing live operational data, DDLC identifies anomalies instantly, optimizes machine behavior dynamically, and prevents failures before they impact production — enabling faster, smarter, and more reliable manufacturing systems.</p>
             </div>
-            <div class="visual-card"
-                style="background:var(--pure-white); border:1px solid var(--border-color); border-radius:32px; padding:3rem; box-shadow:var(--card-shadow); display:flex; align-items:center; justify-content:center;">
-                <div class="reveal-image-container"><img src="ddlc_img1.jpg" alt="DDLC Engineering Concept"
-                        class="rounded-24 branded-img"
-                        onerror="this.onerror=null; this.src='https://picsum.photos/seed/ddlcx1/800/600';"
-                        style="max-width:100%; border-radius:16px;">
+            <div class="visual-card-premium">
+                <div class="premium-intelligence-wrapper reveal-image-container">
+                    <img src="../../../.gemini/antigravity/brain/dfc42f90-7d9c-4f9e-b79b-880ac3b17d97/intelligence_1779030227829.png" alt="DDLC AI Manufacturing Intelligence" class="premium-intelligence-image">
                     <div class="reveal-overlay"></div>
                 </div>
             </div>
@@ -2097,7 +2464,7 @@
                         <div class="tl-content">
                             <img src="deploy_capture_1777816104827.png" class="tl-img branded-img" alt="Capture Phase">
                             <div class="tl-text">
-                                <h4>Capture</h4>
+                                <h4>Capture data from floor</h4>
                                 <p>Extracts raw pipeline data straight from existing floor sensors, PLCs, and connected
                                     hardware endpoints.</p>
                             </div>
@@ -2109,7 +2476,7 @@
                         <div class="tl-content">
                             <img src="deploy_sync_1777816355365.png" class="tl-img branded-img" alt="Secure Upload">
                             <div class="tl-text">
-                                <h4>Synchronize</h4>
+                                <h4>Upload data to our cloud platform</h4>
                                 <p>Uploads high-frequency data to the DDLC cloud ecosystem utilizing military-grade
                                     encrypted pipelines.</p>
                             </div>
@@ -2121,7 +2488,7 @@
                         <div class="tl-content">
                             <img src="deploy_train_1777817226597.png" class="tl-img branded-img" alt="Train Model">
                             <div class="tl-text">
-                                <h4>Train AI</h4>
+                                <h4>Select use case and train</h4>
                                 <p>Defines specific mechanical use cases and automatically maps and instructs the neural
                                     weights.</p>
                             </div>
@@ -2133,7 +2500,7 @@
                         <div class="tl-content">
                             <img src="deploy_verify_1777817327241.png" class="tl-img branded-img" alt="Verify">
                             <div class="tl-text">
-                                <h4>Simulate</h4>
+                                <h4>Check model performance using test data</h4>
                                 <p>Tests computational accuracy in sandboxed twins using historical failure data prior
                                     to live deployment.</p>
                             </div>
@@ -2146,7 +2513,7 @@
                             <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&q=80&w=800"
                                 class="tl-img branded-img" alt="Edge Actuation Flash">
                             <div class="tl-text">
-                                <h4>Edge Actuation</h4>
+                                <h4>If happy, deploy model to DDLC</h4>
                                 <p>Flashes the confirmed intelligence model natively onto physical DDLC chassis attached
                                     to your line.</p>
                             </div>
@@ -2607,6 +2974,22 @@
             const sc = document.getElementById('sub-cards-surface');
             if (sc) sc.classList.remove('expanded');
         }
+        function showAssemblySubCards() {
+            const sc = document.getElementById('sub-cards-assembly');
+            if (sc) sc.classList.add('expanded');
+        }
+        function hideAssemblySubCards() {
+            const sc = document.getElementById('sub-cards-assembly');
+            if (sc) sc.classList.remove('expanded');
+        }
+        function showMetrologySubCards() {
+            const sc = document.getElementById('sub-cards-metrology');
+            if (sc) sc.classList.add('expanded');
+        }
+        function hideMetrologySubCards() {
+            const sc = document.getElementById('sub-cards-metrology');
+            if (sc) sc.classList.remove('expanded');
+        }
 
         // Scroll Progress & Navbar
         window.addEventListener('scroll', () => {
@@ -2779,6 +3162,60 @@
             // Autoplay
             setInterval(nextFeatSlide, 5000);
             setInterval(nextAppSlide, 6000);
+        });
+
+        // Environmental Product Parallax & Subtle Rotation Script
+        document.addEventListener('DOMContentLoaded', function () {
+            var envProduct = document.getElementById('envProduct');
+            var envImg = envProduct ? envProduct.querySelector('img') : null;
+
+            if (envProduct && envImg) {
+                var ticking = false;
+
+                function updateEnvProduct() {
+                    var scrollY = window.scrollY;
+                    var scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
+                    var scrollFraction = scrollY / (scrollHeight || 1);
+
+                    // Gentle downward drift relative to scroll - creates parallax depth
+                    // Product moves slower than the page, creating anchored presence
+                    var parallaxY = scrollY * 0.15;
+                    envProduct.style.transform = 'translateY(' + parallaxY + 'px)';
+
+                    // Subtle 3D rotation that shifts gently as user scrolls
+                    // Restrained angles as specified (approx rotateX 5deg, rotateY -10deg)
+                    if (window.innerWidth > 767) {
+                        var rotateX = 5 + (scrollFraction * -3);
+                        var rotateY = -10 + (scrollFraction * 6);
+                        var rotateZ = 2 + (scrollFraction * -1.5);
+                        envImg.style.transform = 'rotateX(' + rotateX + 'deg) rotateY(' + rotateY + 'deg) rotateZ(' + rotateZ + 'deg)';
+                    } else {
+                        var mRotateX = 3 + (scrollFraction * -2);
+                        var mRotateY = -6 + (scrollFraction * 4);
+                        var mRotateZ = 1 + (scrollFraction * -1);
+                        envImg.style.transform = 'rotateX(' + mRotateX + 'deg) rotateY(' + mRotateY + 'deg) rotateZ(' + mRotateZ + 'deg)';
+                    }
+
+                    ticking = false;
+                }
+
+                window.addEventListener('scroll', function () {
+                    if (!ticking) {
+                        window.requestAnimationFrame(updateEnvProduct);
+                        ticking = true;
+                    }
+                }, { passive: true });
+
+                window.addEventListener('resize', function () {
+                    if (!ticking) {
+                        window.requestAnimationFrame(updateEnvProduct);
+                        ticking = true;
+                    }
+                }, { passive: true });
+
+                // Initialize on load
+                updateEnvProduct();
+            }
         });
     </script>
 </body>

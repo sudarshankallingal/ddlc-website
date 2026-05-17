@@ -1,6 +1,28 @@
 import re
+import os
+import shutil
 
-with open('c:\\Users\\athul\\Documents\\Projects\\ddlc-main\\index.html', 'r', encoding='utf-8') as f:
+# Copy the newly generated intelligence image if it exists in the AppData directory
+brain_img = r"C:\Users\acer\.gemini\antigravity\brain\dfc42f90-7d9c-4f9e-b79b-880ac3b17d97\intelligence_1779030227829.png"
+dest_paths = [
+    r"c:\Users\acer\Documents\ddlcogproject\ddlc-main\intelligence.png",
+    r"c:\Users\athul\Documents\Projects\ddlc-main\intelligence.png"
+]
+
+if os.path.exists(brain_img):
+    for dest in dest_paths:
+        try:
+            os.makedirs(os.path.dirname(dest), exist_ok=True)
+            shutil.copy(brain_img, dest)
+            print(f"Successfully copied intelligence image to: {dest}")
+        except Exception as e:
+            pass
+
+target_html_path = 'c:\\Users\\athul\\Documents\\Projects\\ddlc-main\\index.html'
+if not os.path.exists(target_html_path):
+    target_html_path = 'c:\\Users\\acer\\Documents\\ddlcogproject\\ddlc-main\\index.html'
+
+with open(target_html_path, 'r', encoding='utf-8') as f:
     html = f.read()
 
 # CHANGE 1 — DEPLOYED PRODUCT LANGUAGE
@@ -488,7 +510,10 @@ new_js = """        document.addEventListener("DOMContentLoaded", () => {
 # Actually, it's safer to use a regex that matches from document.addEventListener to the closing `});`
 html = re.sub(r'\s*document\.addEventListener\("DOMContentLoaded", \(\) => \{.*?(?=// Navbar Scroll Effect)', '\\n' + new_js + '\\n\\n        ', html, flags=re.DOTALL)
 
-with open('c:\\Users\\athul\\Documents\\Projects\\ddlc-main\\index.html', 'w', encoding='utf-8') as f:
+# Standardize the long relative appdata image path to local relative ./intelligence.png
+html = html.replace("../../../.gemini/antigravity/brain/dfc42f90-7d9c-4f9e-b79b-880ac3b17d97/intelligence_1779030227829.png", "./intelligence.png")
+
+with open(target_html_path, 'w', encoding='utf-8') as f:
     f.write(html)
 
 print("Modifications successfully written!")
