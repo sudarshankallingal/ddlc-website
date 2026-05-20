@@ -1537,18 +1537,23 @@
             left: 0;
             width: 100%;
             height: 200%;
-            background: linear-gradient(to bottom, 
-                transparent 45%, 
-                rgba(34, 197, 94, 0.4) 50%, 
-                transparent 55%);
+            background: linear-gradient(to bottom,
+                    transparent 45%,
+                    rgba(34, 197, 94, 0.4) 50%,
+                    transparent 55%);
             animation: scanning 3s linear infinite;
             z-index: 2;
             pointer-events: none;
         }
 
         @keyframes scanning {
-            0% { transform: translateY(0); }
-            100% { transform: translateY(50%); }
+            0% {
+                transform: translateY(0);
+            }
+
+            100% {
+                transform: translateY(50%);
+            }
         }
 
         /* STATS BAR */
@@ -1815,7 +1820,8 @@
         .clean-inspection-card {
             background-color: var(--pure-white) !important;
             border: 1px solid var(--border-color) !important;
-            padding: 0 !important; /* Top-aligned image spans full width; content is padded separately */
+            padding: 0 !important;
+            /* Top-aligned image spans full width; content is padded separately */
             border-radius: 24px !important;
             overflow: hidden !important;
             display: flex !important;
@@ -1826,8 +1832,10 @@
         }
 
         .clean-inspection-card:hover {
-            transform: translateY(-8px) !important; /* Smooth hover lift */
-            border-color: #00d084 !important; /* Elegant subtle green border */
+            transform: translateY(-8px) !important;
+            /* Smooth hover lift */
+            border-color: #00d084 !important;
+            /* Elegant subtle green border */
             box-shadow: 0 20px 40px rgba(0, 208, 132, 0.06), 0 0 20px rgba(0, 208, 132, 0.03) !important;
         }
 
@@ -1848,13 +1856,15 @@
         }
 
         .clean-inspection-card:hover .card-image {
-            transform: scale(1.05); /* Slight premium zoom */
+            transform: scale(1.05);
+            /* Slight premium zoom */
         }
 
         .card-image-overlay {
             position: absolute;
             inset: 0;
-            background: linear-gradient(to bottom, rgba(0, 0, 0, 0.05) 0%, rgba(0, 0, 0, 0.4) 100%); /* Soft dark overlay */
+            background: linear-gradient(to bottom, rgba(0, 0, 0, 0.05) 0%, rgba(0, 0, 0, 0.4) 100%);
+            /* Soft dark overlay */
             pointer-events: none;
             z-index: 2;
         }
@@ -1930,8 +1940,13 @@
             top: -4px;
         }
 
-        .minimal-ai-indicator-measure::before { left: 0; }
-        .minimal-ai-indicator-measure::after { right: 0; }
+        .minimal-ai-indicator-measure::before {
+            left: 0;
+        }
+
+        .minimal-ai-indicator-measure::after {
+            right: 0;
+        }
 
         .minimal-ai-label-measure {
             position: absolute;
@@ -2048,7 +2063,7 @@
             will-change: transform;
         }
 
-        body > section {
+        body>section {
             position: relative;
         }
 
@@ -2056,21 +2071,21 @@
             z-index: 1000;
         }
 
-        body > section > .container,
+        body>section>.container,
         .hero-content {
             position: relative;
             z-index: 3;
         }
 
         @media (min-width: 1024px) {
-            body > section:not(.hero) > .container {
+            body>section:not(.hero)>.container {
                 width: min(1080px, calc(100vw - clamp(500px, 34vw, 680px) - clamp(1.5rem, 4vw, 5rem)));
                 max-width: none;
                 margin-left: clamp(2rem, 5vw, 6rem);
                 margin-right: auto;
             }
 
-            #deploy > .deploy-workflow-container {
+            #deploy>.deploy-workflow-container {
                 width: min(980px, calc(100vw - clamp(420px, 30vw, 600px) - clamp(2rem, 4vw, 5rem)));
                 max-width: 980px;
             }
@@ -2160,7 +2175,8 @@
         /* Prevent potential horizontal scrollbar issues */
         body {
             overflow-x: hidden !important;
-            background-color: #fafafa !important; /* Premium off-white paper canvas */
+            background-color: #fafafa !important;
+            /* Premium off-white paper canvas */
         }
 
         /* Responsive styling for environmental visual system */
@@ -2176,11 +2192,13 @@
                 padding: 2.5rem 1.5rem !important;
                 border-radius: 16px !important;
             }
+
             .env-product {
                 right: 50%;
                 top: 72%;
                 width: 56%;
             }
+
             .env-product img {
                 transform: rotateX(3deg) rotateY(-6deg) rotateZ(1deg);
             }
@@ -2301,7 +2319,8 @@
 
             <div class="grid-3">
                 <!-- Card 1: Surface Inspection -->
-                <div class="module-card clean-inspection-card rounded-24" id="surface-card-trigger" onmouseenter="showSubCards()" onmouseleave="hideSubCards()">
+                <div class="module-card clean-inspection-card rounded-24" id="surface-card-trigger"
+                    onmouseenter="showSubCards()" onmouseleave="hideSubCards()">
                     <div class="card-image-wrapper">
                         <img src="./surface.png" alt="Surface Inspection" class="card-image">
                         <div class="card-image-overlay"></div>
@@ -2313,12 +2332,14 @@
                     <div class="card-content-block">
                         <h3 class="module-card-title">Surface Inspection</h3>
                         <p class="module-card-body">Identifies microscopic cosmetic defects and texture anomalies in
-                            real-time using high-resolution natural vision systems integrated directly into the control loop.</p>
+                            real-time using high-resolution natural vision systems integrated directly into the control
+                            loop.</p>
                     </div>
                 </div>
 
                 <!-- Card 2: Child Part Assembly -->
-                <div class="module-card clean-inspection-card rounded-24" id="assembly-card-trigger" onmouseenter="showAssemblySubCards()" onmouseleave="hideAssemblySubCards()">
+                <div class="module-card clean-inspection-card rounded-24" id="assembly-card-trigger"
+                    onmouseenter="showAssemblySubCards()" onmouseleave="hideAssemblySubCards()">
                     <div class="card-image-wrapper">
                         <img src="./child.png" alt="Child Part Assembly" class="card-image">
                         <div class="card-image-overlay"></div>
@@ -2329,13 +2350,15 @@
                     </div>
                     <div class="card-content-block">
                         <h3 class="module-card-title">Child Part Assembly</h3>
-                        <p class="module-card-body">Verifies individual sub-components during assembly to ensure zero-defect
+                        <p class="module-card-body">Verifies individual sub-components during assembly to ensure
+                            zero-defect
                             integrity before final integration. Catches errors before they become costly failures.</p>
                     </div>
                 </div>
 
                 <!-- Card 3: Automated Metrology -->
-                <div class="module-card clean-inspection-card rounded-24" id="metrology-card-trigger" onmouseenter="showMetrologySubCards()" onmouseleave="hideMetrologySubCards()">
+                <div class="module-card clean-inspection-card rounded-24" id="metrology-card-trigger"
+                    onmouseenter="showMetrologySubCards()" onmouseleave="hideMetrologySubCards()">
                     <div class="card-image-wrapper">
                         <img src="./measurement.png" alt="Automated Metrology" class="card-image">
                         <div class="card-image-overlay"></div>
@@ -2346,18 +2369,19 @@
                     </div>
                     <div class="card-content-block">
                         <h3 class="module-card-title">Automated Metrology</h3>
-                        <p class="module-card-body">Measures geometric tolerances with sub-millimeter precision at the edge.
+                        <p class="module-card-body">Measures geometric tolerances with sub-millimeter precision at the
+                            edge.
                             No manual measurement, no delays, and absolute elimination of human error.</p>
                     </div>
                 </div>
             </div>
 
             <!-- Original Sub-Cards Trigger Area -->
-            <div class="sub-cards-wrapper" id="sub-cards-surface" onmouseenter="showSubCards()" onmouseleave="hideSubCards()">
+            <div class="sub-cards-wrapper" id="sub-cards-surface" onmouseenter="showSubCards()"
+                onmouseleave="hideSubCards()">
                 <div class="sub-cards-grid">
                     <div class="sub-card">
-                        <img src="./bottle.png"
-                            class="sub-card-img" alt="Bottle Inspection">
+                        <img src="./bottle.png" class="sub-card-img" alt="Bottle Inspection">
                         <div class="sub-card-content">
                             <h4 class="sub-card-title">Bottle Inspection</h4>
                             <p class="sub-card-desc">AI vision detects cracks, fill levels and cap integrity at
@@ -2365,16 +2389,14 @@
                         </div>
                     </div>
                     <div class="sub-card">
-                        <img src="./label.png"
-                            class="sub-card-img" alt="Label Inspection">
+                        <img src="./label.png" class="sub-card-img" alt="Label Inspection">
                         <div class="sub-card-content">
                             <h4 class="sub-card-title">Label Inspection</h4>
                             <p class="sub-card-desc">Automatic alignment and barcode verification across mixed SKUs.</p>
                         </div>
                     </div>
                     <div class="sub-card">
-                        <img src="./biscuit.png"
-                            class="sub-card-img" alt="Biscuit Inspection">
+                        <img src="./biscuit.png" class="sub-card-img" alt="Biscuit Inspection">
                         <div class="sub-card-content">
                             <h4 class="sub-card-title">Biscuit Inspection</h4>
                             <p class="sub-card-desc">Detect broken pieces and foreign objects with sub-millimeter
@@ -2385,60 +2407,62 @@
             </div>
 
             <!-- Assembly Sub-Cards Trigger Area -->
-            <div class="sub-cards-wrapper" id="sub-cards-assembly" onmouseenter="showAssemblySubCards()" onmouseleave="hideAssemblySubCards()">
+            <div class="sub-cards-wrapper" id="sub-cards-assembly" onmouseenter="showAssemblySubCards()"
+                onmouseleave="hideAssemblySubCards()">
                 <div class="sub-cards-grid">
                     <div class="sub-card">
-                        <img src="./button.png"
-                            class="sub-card-img" alt="Clothing Inspection">
+                        <img src="./button.png" class="sub-card-img" alt="Clothing Inspection">
                         <div class="sub-card-content">
                             <h4 class="sub-card-title">Clothing</h4>
-                            <p class="sub-card-desc">AI vision inspects fasteners, button alignment, and stitch patterns at high production line speed.</p>
+                            <p class="sub-card-desc">AI vision inspects fasteners, button alignment, and stitch patterns
+                                at high production line speed.</p>
                         </div>
                     </div>
                     <div class="sub-card">
-                        <img src="./pcb.png"
-                            class="sub-card-img" alt="PCB Verification">
+                        <img src="./pcb.png" class="sub-card-img" alt="PCB Verification">
                         <div class="sub-card-content">
                             <h4 class="sub-card-title">PCBs</h4>
-                            <p class="sub-card-desc">Automatic sub-component verification and microscopic solder joint checks.</p>
+                            <p class="sub-card-desc">Automatic sub-component verification and microscopic solder joint
+                                checks.</p>
                         </div>
                     </div>
                     <div class="sub-card">
-                        <img src="./turbine.png"
-                            class="sub-card-img" alt="Turbine Blade Metrology">
+                        <img src="./turbine.png" class="sub-card-img" alt="Turbine Blade Metrology">
                         <div class="sub-card-content">
                             <h4 class="sub-card-title">Turbine Blade</h4>
-                            <p class="sub-card-desc">High-precision structural integrity analysis for safety-critical components.</p>
+                            <p class="sub-card-desc">High-precision structural integrity analysis for safety-critical
+                                components.</p>
                         </div>
                     </div>
                 </div>
             </div>
 
             <!-- Metrology Sub-Cards Trigger Area -->
-            <div class="sub-cards-wrapper" id="sub-cards-metrology" onmouseenter="showMetrologySubCards()" onmouseleave="hideMetrologySubCards()">
+            <div class="sub-cards-wrapper" id="sub-cards-metrology" onmouseenter="showMetrologySubCards()"
+                onmouseleave="hideMetrologySubCards()">
                 <div class="sub-cards-grid">
                     <div class="sub-card">
-                        <img src="./brake.png"
-                            class="sub-card-img" alt="Brake Disc Inspection">
+                        <img src="./brake.png" class="sub-card-img" alt="Brake Disc Inspection">
                         <div class="sub-card-content">
                             <h4 class="sub-card-title">Brake Disc</h4>
-                            <p class="sub-card-desc">Measures outer/inner diameter and surface flatness of automotive brake discs instantly.</p>
+                            <p class="sub-card-desc">Measures outer/inner diameter and surface flatness of automotive
+                                brake discs instantly.</p>
                         </div>
                     </div>
                     <div class="sub-card">
-                        <img src="./cap.png"
-                            class="sub-card-img" alt="Bottle Cap Metrology">
+                        <img src="./cap.png" class="sub-card-img" alt="Bottle Cap Metrology">
                         <div class="sub-card-content">
                             <h4 class="sub-card-title">Bottle Cap</h4>
-                            <p class="sub-card-desc">Verifies cap height, diameter, and thread tolerance with sub-millimeter precision.</p>
+                            <p class="sub-card-desc">Verifies cap height, diameter, and thread tolerance with
+                                sub-millimeter precision.</p>
                         </div>
                     </div>
                     <div class="sub-card">
-                        <img src="./needle.png"
-                            class="sub-card-img" alt="Needle Metrology">
+                        <img src="./needle.png" class="sub-card-img" alt="Needle Metrology">
                         <div class="sub-card-content">
                             <h4 class="sub-card-title">Needle</h4>
-                            <p class="sub-card-desc">Inspects needle sharpness, outer diameter, and cannula straightness inline.</p>
+                            <p class="sub-card-desc">Inspects needle sharpness, outer diameter, and cannula straightness
+                                inline.</p>
                         </div>
                     </div>
                 </div>
@@ -2452,9 +2476,14 @@
         <div class="container grid-2 environmental-card" style="align-items: center;">
             <div>
                 <span class="section-label">The Shift</span>
-                <h2 class="large-heading">Intelligence that adapts in real time<span class="heading-underline"></span></h2>
-                <p class="body-text">Unlike conventional automation systems that follow rigid logic, DDLC continuously observes production environments in real time using advanced AI vision and adaptive control intelligence.</p>
-                <p class="body-text">By analyzing live operational data, DDLC identifies anomalies instantly, optimizes machine behavior dynamically, and prevents failures before they impact production — enabling faster, smarter, and more reliable manufacturing systems.</p>
+                <h2 class="large-heading">Intelligence that adapts in real time<span class="heading-underline"></span>
+                </h2>
+                <p class="body-text">Unlike conventional automation systems that follow rigid logic, DDLC continuously
+                    observes production environments in real time using advanced AI vision and adaptive control
+                    intelligence.</p>
+                <p class="body-text">By analyzing live operational data, DDLC identifies anomalies instantly, optimizes
+                    machine behavior dynamically, and prevents failures before they impact production — enabling faster,
+                    smarter, and more reliable manufacturing systems.</p>
             </div>
             <div class="visual-card-premium">
                 <div class="premium-intelligence-wrapper reveal-image-container">
@@ -2615,8 +2644,7 @@
                     <div class="timeline-item">
                         <div class="tl-number">5</div>
                         <div class="tl-content">
-                            <img src="ddlc__1_.png"
-                                class="tl-img branded-img" alt="Deploy Model to DDLC">
+                            <img src="ddlc__1_.png" class="tl-img branded-img" alt="Deploy Model to DDLC">
                             <div class="tl-text">
                                 <h4>If happy, deploy model to DDLC</h4>
                                 <p>Flashes the confirmed intelligence model natively onto physical DDLC chassis attached
@@ -2711,7 +2739,7 @@
             <!-- Left Info -->
             <div>
                 <span class="section-label">Trust The Pioneers</span>
-                <h2 class="large-heading">We architect Industry 4.0<span class="heading-underline"></span></h2>
+                <h2 class="large-heading">We architect Industry 5.0<span class="heading-underline"></span></h2>
                 <p class="body-text">We are committed to delivering deeply technical AI control solutions. We don't just
                     sell hardware; we map your mechanical logic and evolve it with intelligent edge computing.</p>
 
