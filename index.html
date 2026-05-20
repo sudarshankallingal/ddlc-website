@@ -1114,6 +1114,14 @@
             text-align: center;
         }
 
+        .deploy-workflow-container {
+            max-width: 980px;
+        }
+
+        .deploy-workflow-inner {
+            max-width: 900px;
+        }
+
         /* Applications Full Slider */
         .app-slider-container {
             width: 100%;
@@ -1490,16 +1498,29 @@
 
         .hero-product-img {
             opacity: 0;
-            transform: translateX(60px);
-            -webkit-transform: translateX(60px);
-            transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1), -webkit-transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
-            max-width: 440px !important;
+            transform: translateX(92px) rotateY(-10deg) rotateZ(-2deg) scale(0.98);
+            -webkit-transform: translateX(92px) rotateY(-10deg) rotateZ(-2deg) scale(0.98);
+            transform-origin: center center;
+            transition: opacity 1.05s cubic-bezier(0.16, 1, 0.3, 1), transform 1.05s cubic-bezier(0.16, 1, 0.3, 1), -webkit-transform 1.05s cubic-bezier(0.16, 1, 0.3, 1);
+            max-width: clamp(420px, 34vw, 620px) !important;
+            width: clamp(420px, 34vw, 620px);
+            will-change: top, left, width, transform, opacity;
+            backface-visibility: hidden;
+            animation: none !important;
         }
 
         .hero-product-img.visible {
             opacity: 1;
-            transform: translateX(0);
-            -webkit-transform: translateX(0);
+            transform: translateX(0) rotateY(0deg) rotateZ(-2deg) scale(1);
+            -webkit-transform: translateX(0) rotateY(0deg) rotateZ(-2deg) scale(1);
+        }
+
+        .hero-product-img.product-docked {
+            position: fixed;
+            z-index: 2;
+            pointer-events: none;
+            max-width: none !important;
+            transition: none !important;
         }
 
 
@@ -1988,47 +2009,134 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background-image: radial-gradient(rgba(0, 0, 0, 0.015) 1px, transparent 1px);
-            background-size: 32px 32px; /* Ultra-subtle premium technical grid */
+            background-image: radial-gradient(rgba(17, 24, 39, 0.06) 1px, transparent 1px);
+            background-size: 28px 28px;
             pointer-events: none;
-            z-index: -2;
-            opacity: 0.85;
+            z-index: 0;
+            opacity: 0.75;
         }
 
         /* Environmental Product Layer Wrapper */
         .environmental-product-wrapper {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -1; /* Behind all floating cards */
-            pointer-events: none;
-            overflow: visible;
+            display: none;
         }
 
         /* Absolute Parallax Environmental Product */
         .env-product {
             position: absolute;
-            top: 100vh; /* Aligns with Platform Understanding section */
-            right: -10%; /* Partially outside the layout grid */
-            width: clamp(380px, 38vw, 620px);
+            top: 58%;
+            right: clamp(1.5rem, 4vw, 5rem);
+            width: clamp(280px, 23vw, 390px);
             height: auto;
+            opacity: 0;
+            transform: translateY(-70%) scale(0.78);
             will-change: transform;
-            transition: transform 0.15s cubic-bezier(0.1, 0.9, 0.2, 1);
+            transition: transform 0.18s cubic-bezier(0.1, 0.9, 0.2, 1);
+            filter: drop-shadow(0 28px 58px rgba(15, 23, 42, 0.16));
         }
 
         .env-product img {
             width: 100%;
             height: auto;
             display: block;
-            filter: drop-shadow(0 25px 50px rgba(0, 0, 0, 0.06)) contrast(0.95) brightness(1.02);
-            opacity: 0.12; /* Subtle and low-dominance as requested */
+            filter: contrast(0.98) brightness(1.03) saturate(0.95);
+            opacity: 0.92;
             mix-blend-mode: multiply;
-            transform: rotateX(5deg) rotateY(-10deg) rotateZ(2deg); /* Restrained premium tilt */
+            transform: rotateX(4deg) rotateY(-8deg) rotateZ(2deg);
             transform-style: preserve-3d;
             transition: transform 0.15s cubic-bezier(0.1, 0.9, 0.2, 1);
             will-change: transform;
+        }
+
+        body > section {
+            position: relative;
+        }
+
+        .navbar {
+            z-index: 1000;
+        }
+
+        body > section > .container,
+        .hero-content {
+            position: relative;
+            z-index: 3;
+        }
+
+        @media (min-width: 1024px) {
+            body > section:not(.hero) > .container {
+                width: min(1080px, calc(100vw - clamp(500px, 34vw, 680px) - clamp(1.5rem, 4vw, 5rem)));
+                max-width: none;
+                margin-left: clamp(2rem, 5vw, 6rem);
+                margin-right: auto;
+            }
+
+            #deploy > .deploy-workflow-container {
+                width: min(980px, calc(100vw - clamp(420px, 30vw, 600px) - clamp(2rem, 4vw, 5rem)));
+                max-width: 980px;
+            }
+        }
+
+        .hero {
+            z-index: 3;
+        }
+
+        .bg-light,
+        .section {
+            background-color: rgba(250, 250, 250, 0.58);
+        }
+
+        .clean-inspection-card,
+        .sub-card,
+        .feat-viewport,
+        .sticky-demo,
+        .tl-content {
+            background: rgba(255, 255, 255, 0.94);
+            border: 1px solid rgba(17, 24, 39, 0.08);
+            box-shadow: 0 20px 55px rgba(15, 23, 42, 0.06);
+        }
+
+        .clean-inspection-card {
+            overflow: hidden;
+            padding: 0;
+        }
+
+        .card-image-wrapper {
+            aspect-ratio: 16 / 10;
+            overflow: hidden;
+            background: #f8fafc;
+        }
+
+        .card-image,
+        .sub-card-img {
+            width: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .card-image {
+            height: 100%;
+            transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .clean-inspection-card:hover .card-image {
+            transform: scale(1.035);
+        }
+
+        .card-content-block {
+            padding: 1.6rem 1.5rem 1.75rem;
+        }
+
+        .sub-card {
+            border-radius: 16px;
+        }
+
+        .sub-card-img {
+            height: 190px;
+            border-radius: 0;
+        }
+
+        .sub-card-content {
+            padding: 1.25rem 1.25rem 1.35rem;
         }
 
         /* Targeted environmental section styles */
@@ -2058,9 +2166,8 @@
         /* Responsive styling for environmental visual system */
         @media (max-width: 1023px) {
             .env-product {
-                right: -8%;
-                width: clamp(300px, 32vw, 450px);
-                opacity: 0.10;
+                right: -3%;
+                width: clamp(220px, 30vw, 320px);
             }
         }
 
@@ -2071,10 +2178,8 @@
             }
             .env-product {
                 right: 50%;
-                transform: translateX(50%) translateY(0);
-                top: 120vh;
-                width: 70%;
-                opacity: 0.08;
+                top: 72%;
+                width: 56%;
             }
             .env-product img {
                 transform: rotateX(3deg) rotateY(-6deg) rotateZ(1deg);
@@ -2353,7 +2458,7 @@
             </div>
             <div class="visual-card-premium">
                 <div class="premium-intelligence-wrapper reveal-image-container">
-                    <img src="../../../.gemini/antigravity/brain/dfc42f90-7d9c-4f9e-b79b-880ac3b17d97/intelligence_1779030227829.png" alt="DDLC AI Manufacturing Intelligence" class="premium-intelligence-image">
+                    <img src="inspt.png" alt="DDLC AI Manufacturing Intelligence" class="premium-intelligence-image">
                     <div class="reveal-overlay"></div>
                 </div>
             </div>
@@ -2451,8 +2556,8 @@
 
     <!-- How to Deploy / Digital Forge -->
     <section id="deploy" class="section">
-        <div class="container grid-2" style="align-items: start;">
-            <div>
+        <div class="container deploy-workflow-container">
+            <div class="deploy-workflow-inner">
                 <span class="section-label">The Digital Forge</span>
                 <h2 class="large-heading">Deploy DDLC in 5 verified steps.<span class="heading-underline"></span></h2>
 
@@ -2510,8 +2615,8 @@
                     <div class="timeline-item">
                         <div class="tl-number">5</div>
                         <div class="tl-content">
-                            <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&q=80&w=800"
-                                class="tl-img branded-img" alt="Edge Actuation Flash">
+                            <img src="ddlc__1_.png"
+                                class="tl-img branded-img" alt="Deploy Model to DDLC">
                             <div class="tl-text">
                                 <h4>If happy, deploy model to DDLC</h4>
                                 <p>Flashes the confirmed intelligence model natively onto physical DDLC chassis attached
@@ -2521,20 +2626,6 @@
                     </div>
 
                 </div>
-            </div>
-
-            <div class="sticky-demo">
-                <div class="scanning-container" style="margin-bottom: 2rem;">
-                    <img src="ddlc__1_.png" alt="DDLC Render"
-                        onerror="this.src='https://placehold.co/400x400/f8fafc/10b981?text=DDLC+Unit'"
-                        style="max-width:300px; display: block;">
-                </div>
-                <h3
-                    style="font-family:var(--font-display); font-size:1.5rem; margin-bottom:1rem; color:var(--black-text);">
-                    Ready for deployment</h3>
-                <p class="body-text" style="font-size:1rem; margin-bottom:2rem;">Our hardware is specifically engineered
-                    to survive extreme factory environments while running massive ML models.</p>
-                <a href="#contact" class="btn" style="width:100%;">Talk to an Engineer</a>
             </div>
         </div>
     </section>
@@ -2582,6 +2673,17 @@
                                 <h3>Logistics & Transport</h3>
                                 <p>Intelligent routing mechanisms and automated package visual sorting logic running
                                     entirely at the edge without cloud dependency.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="app-slide">
+                        <img src="sliderimg4.jpg" class="app-img branded-img" alt="Energy Infrastructure">
+                        <div class="app-overlay">
+                            <div class="app-text-block">
+                                <h3>Energy & Utilities</h3>
+                                <p>AI-driven monitoring and adaptive control systems for energy infrastructure, smart
+                                    grids, and industrial power management.</p>
                             </div>
                         </div>
                     </div>
@@ -2763,16 +2865,6 @@
 
 
             const heroImg = document.querySelector('.hero-product-img');
-            if (heroImg) {
-                anime({
-                    targets: heroImg,
-                    translateX: [80, 0],
-                    opacity: [0, 1],
-                    delay: 250,
-                    duration: 1000,
-                    easing: 'easeOutExpo'
-                });
-            }
 
             // 3D Card Tilt Effect
             document.querySelectorAll('.module-card').forEach(card => {
@@ -3094,7 +3186,7 @@
                                 heroRest.style.transition = 'opacity 0.5s ease';
                                 heroRest.style.opacity = '1';
                                 productImg.style.opacity = '1';
-                                productImg.style.transform = 'translateX(0)';
+                                productImg.classList.add('visible');
                             }, 200);
                         });
                     }, 150);
@@ -3164,53 +3256,146 @@
             setInterval(nextAppSlide, 6000);
         });
 
-        // Environmental Product Parallax & Subtle Rotation Script
+        // Hero Product Docking Script
         document.addEventListener('DOMContentLoaded', function () {
-            var envProduct = document.getElementById('envProduct');
-            var envImg = envProduct ? envProduct.querySelector('img') : null;
+            var heroProduct = document.getElementById('heroImg');
 
-            if (envProduct && envImg) {
-                var ticking = false;
+            if (heroProduct) {
+                var originRect = null;
+                var currentState = null;
+                var targetState = null;
+                var rafId = null;
+                var isDocked = false;
 
-                function updateEnvProduct() {
+                function easeInOutCubic(t) {
+                    return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+                }
+
+                function lerp(start, end, amount) {
+                    return start + ((end - start) * amount);
+                }
+
+                function clearDockedProduct() {
+                    heroProduct.classList.remove('product-docked');
+                    heroProduct.style.top = '';
+                    heroProduct.style.left = '';
+                    heroProduct.style.right = '';
+                    heroProduct.style.width = '';
+                    heroProduct.style.opacity = '';
+                    heroProduct.style.transform = '';
+                    originRect = null;
+                    currentState = null;
+                    targetState = null;
+                    isDocked = false;
+                }
+
+                function captureOriginRect() {
+                    if (!originRect) {
+                        originRect = heroProduct.getBoundingClientRect();
+                    }
+                }
+
+                function buildTargetState() {
                     var scrollY = window.scrollY;
-                    var scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
-                    var scrollFraction = scrollY / (scrollHeight || 1);
+                    var heroHeight = Math.max(window.innerHeight, 1);
+                    var viewportWidth = window.innerWidth;
+                    var viewportHeight = window.innerHeight;
+                    var desktop = window.innerWidth > 767;
 
-                    // Gentle downward drift relative to scroll - creates parallax depth
-                    // Product moves slower than the page, creating anchored presence
-                    var parallaxY = scrollY * 0.15;
-                    envProduct.style.transform = 'translateY(' + parallaxY + 'px)';
-
-                    // Subtle 3D rotation that shifts gently as user scrolls
-                    // Restrained angles as specified (approx rotateX 5deg, rotateY -10deg)
-                    if (window.innerWidth > 767) {
-                        var rotateX = 5 + (scrollFraction * -3);
-                        var rotateY = -10 + (scrollFraction * 6);
-                        var rotateZ = 2 + (scrollFraction * -1.5);
-                        envImg.style.transform = 'rotateX(' + rotateX + 'deg) rotateY(' + rotateY + 'deg) rotateZ(' + rotateZ + 'deg)';
-                    } else {
-                        var mRotateX = 3 + (scrollFraction * -2);
-                        var mRotateY = -6 + (scrollFraction * 4);
-                        var mRotateZ = 1 + (scrollFraction * -1);
-                        envImg.style.transform = 'rotateX(' + mRotateX + 'deg) rotateY(' + mRotateY + 'deg) rotateZ(' + mRotateZ + 'deg)';
+                    if (scrollY < 2 && (!currentState || !originRect || Math.abs(currentState.y - (originRect.top + (originRect.height / 2))) < 2)) {
+                        return null;
                     }
 
-                    ticking = false;
+                    captureOriginRect();
+
+                    var transitionStart = heroHeight * 0.06;
+                    var transitionEnd = heroHeight * 0.82;
+                    var rawProgress = Math.min(Math.max((scrollY - transitionStart) / (transitionEnd - transitionStart), 0), 1);
+                    var progress = easeInOutCubic(rawProgress);
+                    var startCenterX = originRect.left + (originRect.width / 2);
+                    var startCenterY = originRect.top + (originRect.height / 2);
+                    var dockWidth = desktop ? Math.min(Math.max(viewportWidth * 0.32, 540), 650) : Math.min(viewportWidth * 0.72, 380);
+                    var dockCenterX = desktop ? viewportWidth - (dockWidth * 0.5) - Math.max(viewportWidth * 0.045, 58) : viewportWidth * 0.5;
+                    var dockCenterY = desktop ? viewportHeight * 0.56 : viewportHeight * 0.66;
+                    var isSettled = rawProgress >= 1;
+                    var ambientDrift = desktop && isSettled ? Math.sin(scrollY * 0.0008) * 0.25 : 0;
+                    var centerX = startCenterX + ((dockCenterX - startCenterX) * progress);
+                    var centerY = startCenterY + ((dockCenterY - startCenterY) * progress) + ambientDrift;
+                    var width = originRect.width + ((dockWidth - originRect.width) * progress);
+                    var rotateZ = desktop ? -2 + (progress * -1.4) : -3.5;
+                    var rotateY = desktop ? -1.5 + (progress * -2.5) : -2.5;
+                    var opacity = desktop ? 1 : 0.42;
+
+                    return {
+                        x: centerX,
+                        y: centerY,
+                        width: width,
+                        rotateY: rotateY,
+                        rotateZ: rotateZ,
+                        opacity: opacity
+                    };
+                }
+
+                function applyProductState(state) {
+                    heroProduct.classList.add('product-docked');
+                    isDocked = true;
+                    heroProduct.style.top = state.y.toFixed(1) + 'px';
+                    heroProduct.style.left = state.x.toFixed(1) + 'px';
+                    heroProduct.style.right = 'auto';
+                    heroProduct.style.width = state.width.toFixed(0) + 'px';
+                    heroProduct.style.opacity = state.opacity.toFixed(2);
+                    heroProduct.style.transform = 'translate(-50%, -50%) rotateY(' + state.rotateY.toFixed(2) + 'deg) rotateZ(' + state.rotateZ.toFixed(2) + 'deg)';
+                }
+
+                function animateProduct() {
+                    rafId = null;
+
+                    if (!targetState) {
+                        clearDockedProduct();
+                        return;
+                    }
+
+                    if (!currentState) {
+                        currentState = Object.assign({}, targetState);
+                    } else {
+                        var smoothing = isDocked ? 0.09 : 0.16;
+                        currentState.x = lerp(currentState.x, targetState.x, smoothing);
+                        currentState.y = lerp(currentState.y, targetState.y, smoothing);
+                        currentState.width = lerp(currentState.width, targetState.width, smoothing);
+                        currentState.rotateY = lerp(currentState.rotateY, targetState.rotateY, smoothing);
+                        currentState.rotateZ = lerp(currentState.rotateZ, targetState.rotateZ, smoothing);
+                        currentState.opacity = lerp(currentState.opacity, targetState.opacity, smoothing);
+                    }
+
+                    applyProductState(currentState);
+
+                    var needsAnotherFrame =
+                        Math.abs(currentState.x - targetState.x) > 0.3 ||
+                        Math.abs(currentState.y - targetState.y) > 0.3 ||
+                        Math.abs(currentState.width - targetState.width) > 0.3 ||
+                        Math.abs(currentState.rotateY - targetState.rotateY) > 0.02 ||
+                        Math.abs(currentState.rotateZ - targetState.rotateZ) > 0.02;
+
+                    if (needsAnotherFrame) {
+                        rafId = window.requestAnimationFrame(animateProduct);
+                    }
+                }
+
+                function updateEnvProduct() {
+                    targetState = buildTargetState();
+                    if (!rafId) {
+                        rafId = window.requestAnimationFrame(animateProduct);
+                    }
                 }
 
                 window.addEventListener('scroll', function () {
-                    if (!ticking) {
-                        window.requestAnimationFrame(updateEnvProduct);
-                        ticking = true;
-                    }
+                    updateEnvProduct();
                 }, { passive: true });
 
                 window.addEventListener('resize', function () {
-                    if (!ticking) {
-                        window.requestAnimationFrame(updateEnvProduct);
-                        ticking = true;
-                    }
+                    originRect = null;
+                    currentState = null;
+                    updateEnvProduct();
                 }, { passive: true });
 
                 // Initialize on load
